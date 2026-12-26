@@ -230,7 +230,7 @@ void CatCrusher::processChunk(juce::dsp::AudioBlock<float> block)
 void CatCrusher::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
 {
     using namespace catfx::viz;
-    g.setFont(juce::FontOptions(11.f));
+    g.setFont(theme::font(11.f));
     if (idx == 0)       // distortion curve
     {
         const int dtype = (int) get("type");
@@ -299,7 +299,7 @@ void CatCrusher::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r
         g.setColour(juce::Colours::white); g.fillEllipse(p.getX() + (juce::jlimit(-48.f, 0.f, inDb) + 48.f) / 48.f * p.getWidth() - 3.f, yOf(outDb) - 3.f, 6.f, 6.f);
         g.setColour(dim());
         g.setColour(red()); g.drawText(on ? "thr " + juce::String(thr, 0) + " dB   ratio " + juce::String(ratio, 1) + ":1" : "compressor off", p.toNearestInt().withY((int) r.getY() + 1).withHeight(11), juce::Justification::centred);
-        g.setColour(accent()); if (on) g.drawText("auto make-up keeps the level", p.toNearestInt().withY((int) r.getY() + 13).withHeight(11), juce::Justification::centred);
+        g.setColour(accent()); if (on) g.drawText("auto make-up", p.toNearestInt().withY((int) r.getY() + 13).withHeight(11), juce::Justification::centred);
         g.setColour(blue()); g.drawText("in dB", (int) p.getRight() - 40, (int) p.getBottom() - 14, 40, 11, juce::Justification::right);
         catfx::viz::grMeter(g, grR, grShown.load());
     }
@@ -314,7 +314,7 @@ void CatCrusher::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r
         g.setColour(grid()); g.fillRect(bottom.withHeight(10.f).withY(bottom.getY() + 14.f));
         g.setColour(blue().withAlpha(0.8f)); g.fillRect(bottom.withHeight(10.f).withY(bottom.getY() + 14.f).withWidth(bottom.getWidth() * (1.f - mix * 0.01f)));
         g.setColour(green()); g.fillRect(bottom.withHeight(10.f).withY(bottom.getY() + 14.f).withTrimmedLeft(bottom.getWidth() * (1.f - mix * 0.01f)));
-        g.setFont(juce::FontOptions(10.f));
+        g.setFont(theme::font(9.5f));
         g.setColour(blue()); g.drawText("dry " + juce::String(100 - (int) mix) + "%", bottom.toNearestInt().withHeight(12), juce::Justification::left);
         g.setColour(green()); g.drawText("wet " + juce::String((int) mix) + "%", bottom.toNearestInt().withHeight(12), juce::Justification::right);
         g.setColour(accent()); g.drawText("volume " + juce::String(vol > 0.f ? "+" : "") + juce::String(vol, 1) + " dB", bottom.toNearestInt().withTrimmedTop(24), juce::Justification::centred);
